@@ -4,15 +4,36 @@
 
 『After Rain』は、[4枚のコンセプトアート](street-image-board.jpg)をもとに Codex が Unity で制作した夜の電気街です。手前の階段の滑り止めから遠くの高層ビルまで、街の形状をすべて1本の C# スクリプト [Canal.cs](ArtTools/Canal.cs) で生成しています。
 
-![Market stairs — 雨上がりの路地の左手に鉄骨階段があり、ネオン看板の間に連絡橋が架かっている](Previews/1-Market-stairs.jpg)
+| コンセプトアート | Market stairs · Unity の Game ビュー、カメラ1 |
+| --- | --- |
+| ![雨上がりのネオン街を4つの視点から描いたコンセプトアート](street-image-board.jpg) | ![Market stairs — 雨上がりの路地の左手に鉄骨階段があり、ネオン看板の間に連絡橋が架かっている](Previews/1-Market-stairs.jpg) |
 
-*Market stairs · Unity の Game ビュー、カメラ1*
+## Codex セッションの概要
 
-**Unity 6000.7.0f1**（URP 17.7）で [AfterRain.unity](Assets/AfterRain/AfterRain.unity) を開きます。再生中は **1〜4** キーで視点を選択でき、**スペースキー** で順に切り替えられます。生成済みのメッシュを収録しているので、そのまま再生できます。スクリーンショットと同じ構図で見るには、Game ビューの縦横比を **3:2** に設定してください。
+制作の指示は1回です。形状の解釈には自由度を持たせ、コンセプトアートの雰囲気、街の密度感、物理ベースレンダリング（PBR）風の質感を再現するよう依頼しました。**Persistent モード**で30分間は改善を続け、時間が来たら進行中の作業を仕上げて終了する、という条件をプロンプトで指定しました。
+
+| 項目 | 記録 |
+| --- | --- |
+| 使用モデル | GPT-6.3 Astra（`gpt-6.3-astra`） |
+| 実行時間 | 指示から完了まで約30分5秒 |
+| 入力 | 通常入力 180,340 ＋ キャッシュ済み入力 10,243,283 トークン |
+| 出力 | 59,447 トークン（推論 7,108 トークンを含む） |
+| 合計 | 全リクエスト累計 10,483,070 トークン |
+| API 料金換算 | Astra のトークン料金で **約7.92米ドル** |
+
+累計にはリクエスト間で再利用したコンテキストも含みます。[OpenAI の標準 API 料金](https://developers.openai.com/api/docs/models/gpt-6.3-astra)に基づき、100万トークンあたり通常入力8ドル、キャッシュ済み入力0.40ドル、出力40ドルで試算しました。ツールや自動承認審査の費用は計算に含めていません。この金額は API を利用した場合の概算です。Codex で実際に請求された金額を示すものではありません。
+
+## Astra がシーンを構築した方法
+
+今回の制作では、Astra が資料の読み取りから生成コードの実装、Unity の描画結果を見た上での形状の修正までを一貫して行いました。例えば、初期の Game ビューでは階段の裏側が大きく映っていました。そこで Astra は路地から踏板が見える向きに階段を架け直し、Unity で再描画して構図を確認しました。
+
+- **モデリング**　すべての形状を Unity の Mesh API を使って [C#](ArtTools/Canal.cs) で生成しました。Unity CLI と Unity Pipeline を通じて Unity 6000.7.0f1（URP 17.7）で生成コードを実行し、[シーン](Assets/AfterRain/AfterRain.unity)を撮影しました。Python はソースコードの編集に使いました。メッシュの生成には Python も Blender も使っていません。
+- **テクスチャ**　[Grain()](ArtTools/Canal.cs#L288) で複数のスケールのノイズを重ね、建物や路面、霧に共通で使う 512 × 512 のテクスチャを生成しました。看板の日本語や英字は [Letterpress.swift](ArtTools/Letterpress.swift) で AppKit と macOS のフォントを使い、[2048 × 2048 のアトラス](Assets/AfterRain/Art/Letterpress.png)に描き出しました。光源と遮蔽物のデータも C# でテクスチャに格納しています。
+- **シェーダー**　URP 用に3つのシェーダーを追加しました。[Canal](Assets/AfterRain/Shaders/Canal.shader) が金属の摩耗と看板の発光、[Puddles](Assets/AfterRain/Shaders/Puddles.shader) が濡れた路面と波紋、[Aerosol](Assets/AfterRain/Shaders/Aerosol.shader) が湯気と光の周りの霞を描きます。
 
 ## コンセプトアートから街の配置を決める
 
-Codex はコンセプトアートを見て、左手の外階段、路地を縁取る連絡橋、その奥に見える高層街を構図の軸に選びました。各部の寸法と位置を C# に書き込み、Unity エディターでシーンを生成しては、Game ビューのキャプチャを見てコードを修正しました。生成スクリプト自体は画像や深度マップを読み込みません。
+構図の軸は左手の外階段、路地を縁取る連絡橋、その奥に見える高層街です。Astra は絵から読み取った位置関係をもとに、各部の寸法と位置を C# に書き込みました。生成スクリプト自体は画像や深度マップを読み込みません。
 
 4つの視点はいずれも同じ街の中にあります。上から見下ろすと、通りの両側に並ぶ店舗を何本もの橋が結んでいるのがわかります。路上から見ると、同じ橋の下に奥の看板が重なって見えます。
 
@@ -46,7 +67,7 @@ var q=V.Lerp(a,b,t)-Y*(4*t*(1-t)*sag);
 
 [Flush()](ArtTools/Canal.cs#L248) はリストに蓄積したデータを Unity の `Mesh` に書き込み、[Geometry](Assets/AfterRain/Geometry) に保存してから、次のグループのためにリストを空にします。通り沿いの店舗は1棟で1メッシュです。反射用の複製を除くと、シーン全体で **64メッシュ、約61万三角形** になります。
 
-- **材質**　頂点カラーの RGB に表面色、アルファに粗さを格納します。UV0 の4成分は面の用途に応じて、縁の摩耗を描くための面内座標、文字の座標、発光データなどに使い分けます。これらを読み取るのが [Canal.shader](Assets/AfterRain/Shaders/Canal.shader) です。看板の文字は [Letterpress.swift](ArtTools/Letterpress.swift) で macOS のシステムフォントからテクスチャアトラスに描き出しています。
+- **材質**　頂点カラーの RGB に表面色、アルファに粗さを格納します。UV0 の4成分は面の用途に応じて、縁の摩耗を描くための面内座標、文字の座標、発光データなどに使い分けます。これらを読み取るのが [Canal.shader](Assets/AfterRain/Shaders/Canal.shader) です。
 - **照明**　直方体を作る際に [Obstacle()](ArtTools/Canal.cs#L94) が近景の遮蔽物を10 cm間隔の立体格子に記録します。シェーダーはこの格子を使って、70個の局所光源からの光がどこで遮られるかを近似します。
 - **路面反射**　大半のオブジェクトには、同じメッシュを Y 軸方向に倍率 −1 で反転して描く `Reflection` という子があります。[Puddles.shader](Assets/AfterRain/Shaders/Puddles.shader) が不透明オブジェクトの描画結果を読み取り、路面の反射像を揺らします。この仕組みで64個のメッシュを125個の MeshFilter が共有しています。
 

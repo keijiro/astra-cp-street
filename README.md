@@ -4,15 +4,36 @@ English · [日本語](README.ja.md)
 
 *After Rain* is a Unity scene built by Codex from a [four-panel concept board](street-image-board.jpg). The entire street, from the grip strips on the stairs to the towers on the horizon, comes from one C# mesh generator, [Canal.cs](ArtTools/Canal.cs).
 
-![Market stairs — a steel staircase rises on the left of a wet alley beneath neon signs and a footbridge](Previews/1-Market-stairs.jpg)
+| Concept art | Market stairs · Unity Game view, camera 1 |
+| --- | --- |
+| ![Four views of a neon-lit street after rain](street-image-board.jpg) | ![Market stairs — a steel staircase rises on the left of a wet alley beneath neon signs and a footbridge](Previews/1-Market-stairs.jpg) |
 
-*Market stairs · Unity Game view, camera 1*
+## The Codex session
 
-Open [AfterRain.unity](Assets/AfterRain/AfterRain.unity) in **Unity 6000.7.0f1** with URP 17.7. Enter Play mode and press **1–4** to switch views or **Space** to cycle through them. The generated meshes are included. Use a **3:2** Game view to match the screenshots.
+One prompt asked Codex to capture the mood, visual density and physically based look of the reference, with room to reinterpret the geometry. In **Persistent** mode, Astra was asked to keep improving the scene for 30 minutes, then finish the work in progress and stop.
+
+| Session | Recorded value |
+| --- | --- |
+| Model | GPT-6.3 Astra (`gpt-6.3-astra`) |
+| Elapsed time | 30 min 5 sec from prompt to completion |
+| Input | 180,340 uncached + 10,243,283 cached |
+| Output | 59,447 tokens, including 7,108 reasoning tokens |
+| Total | 10,483,070 tokens across all requests |
+| Estimated API cost | **US$7.92** for Astra tokens |
+
+The cumulative count includes context reused across requests. The estimate applies [OpenAI’s Standard API rates](https://developers.openai.com/api/docs/models/gpt-6.3-astra) of $8 per million uncached input tokens, $0.40 per million cached input tokens and $40 per million output tokens. It excludes separate tool and approval-review costs. The figure is a hypothetical API equivalent. It does not represent a Codex invoice.
+
+## How Astra built the scene
+
+With access to Unity, Astra could interpret the reference, write a scene generator, inspect its renders and revise the geometry. For example, an early Game view showed mostly the underside of the staircase. Astra reversed the flight so the treads were visible from the street, then checked the new composition in Unity.
+
+- **Modeling.** Astra wrote all the geometry in [C#](ArtTools/Canal.cs) using Unity’s Mesh API. It used Unity CLI and Unity Pipeline to run the generator and capture the [scene](Assets/AfterRain/AfterRain.unity) in Unity 6000.7.0f1 with URP 17.7. Python helped edit source files. All modeling took place in Unity without Blender or Python geometry scripts.
+- **Textures.** [Grain()](ArtTools/Canal.cs#L288) combines several scales of noise in a 512 × 512 texture shared by surfaces, pavement and mist. [Letterpress.swift](ArtTools/Letterpress.swift) uses AppKit and macOS fonts to draw Japanese characters and Latin signs into a [2048 × 2048 atlas](Assets/AfterRain/Art/Letterpress.png). C# also packs light and occlusion data into textures.
+- **Shaders.** Astra added three custom URP shaders. [Canal](Assets/AfterRain/Shaders/Canal.shader) handles worn metal and luminous signs, [Puddles](Assets/AfterRain/Shaders/Puddles.shader) renders wet pavement and ripples, and [Aerosol](Assets/AfterRain/Shaders/Aerosol.shader) adds steam and haze around the lights.
 
 ## From concept art to street layout
 
-Codex used the board as a visual reference. It picked out the staircase on the left, the bridge framing the alley and the distant skyline, then wrote their dimensions and positions into C#. It ran the generator in the Unity Editor, captured the Game view and revised the code after inspecting the result. The generator itself reads no image or depth map.
+The staircase on the left, the bridge framing the alley and the distant skyline anchored the composition. Astra translated these visual cues into dimensions and positions in C#. The generator itself reads no image or depth map.
 
 All four views share one street. The view from above shows how the bridges span the gap between two rows of shops. At street level, those same bridges frame the signs further down the alley.
 
@@ -46,7 +67,7 @@ Here `V` is `Vector3` and `Y` is the up vector. The offset vanishes at both ends
 
 [Flush()](ArtTools/Canal.cs#L248) writes the accumulated lists into a Unity `Mesh`, saves it under [Geometry](Assets/AfterRain/Geometry) and clears the lists for the next group. Each shop building gets its own mesh. The scene contains **64 unique meshes and about 610,000 triangles** before reflection copies.
 
-- **Materials.** Vertex RGB stores surface color and alpha stores roughness. Depending on the surface, the four components of UV0 carry face coordinates for edge wear, glyph coordinates or emission data. [Canal.shader](Assets/AfterRain/Shaders/Canal.shader) interprets these attributes. [Letterpress.swift](ArtTools/Letterpress.swift) draws the sign lettering into a texture atlas using macOS system fonts.
+- **Materials.** Vertex RGB stores surface color and alpha stores roughness. Depending on the surface, the four components of UV0 carry face coordinates for edge wear, glyph coordinates or emission data. [Canal.shader](Assets/AfterRain/Shaders/Canal.shader) interprets these attributes.
 - **Lighting.** As boxes are built, [Obstacle()](ArtTools/Canal.cs#L94) records nearby solid volumes on a 10 cm grid. The shader uses this grid to approximate occlusion for 70 local lights.
 - **Reflections.** Most objects have a child named `Reflection` that reuses the same mesh with its Y scale set to −1. [Puddles.shader](Assets/AfterRain/Shaders/Puddles.shader) samples the opaque scene color and distorts the reflected image across the pavement. This reuse accounts for 125 mesh filters across 64 meshes.
 
