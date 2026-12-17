@@ -1,10 +1,12 @@
-# After Rain — 夜の果て
+# An Experiment in Unity Scene Creation with GPT-6.3 Astra
 
 [日本語](README.ja.md)
 
+[![The alley and the cat BAR sign in Unity](Docs/Arcade.jpg)](Docs/Arcade.jpg)
+
 | Concept art | Unity screenshots |
 | :---: | :---: |
-| [![Concept art](Docs/concept.jpg)](Docs/concept.jpg) | [![Unity screenshots](Docs/AfterRain.jpg)](Docs/AfterRain.jpg) |
+| [<img src="Docs/concept.jpg" alt="Concept art" width="600">](Docs/concept.jpg) | [<img src="Docs/AfterRain.jpg" alt="Unity screenshots" width="600">](Docs/AfterRain.jpg) |
 
 One prompt gave Codex 30 minutes to turn four paintings of a cyberpunk street into **one 3D scene** in Unity 6.7. Look up from the alley at the footbridges, then switch to the view from above. The same cables, signs and rooftops appear in both shots.
 
@@ -25,41 +27,19 @@ Open [AfterRain.unity](Assets/AfterRain.unity) in Unity **6000.7.0f1** (URP 17.7
 
 The brief prioritized atmosphere, visual density and a hand-drawn look over exact geometry. Codex worked from a single user message with no follow-up prompts.
 
-<details>
-<summary>Original prompt in Japanese, verbatim</summary>
+### Prompt (English translation)
 
-```text
-# Cyberpunk Street プロジェクト
-
-Docs/concept.jpg にあるコンセプトアートのシーンを Unity 上に再現してください。
-
-いわゆる AAA ゲームのクオリティを目指しつつ、この画像にあるようなノンフォト風の表現も再現してください。
-
-なお、この画像はあくまでもコンセプトアートなので、この形状を厳密に再現するという意味ではなく、この見た目、雰囲気、密度感、等々を再現するのが意図となります。
-
-Unity 6.7 の URP 機能を活用してください。例えば反射表現については Screen Space Reflection を活用することが推奨されます。
-
-Persistent モードで品質を高め続け、30 分経過したところで一旦区切りをつけて、その時点で手をつけていた作業を終えたら完了としてください。
-```
-
-</details>
-
-<details>
-<summary>English translation</summary>
-
-**Cyberpunk Street Project**
-
-Please recreate the scene from the concept art in Docs/concept.jpg in Unity.
-
-Aim for the quality of a AAA game while also reproducing the non-photorealistic style of the image.
-
-Since this is concept art, the intent is to capture the look, atmosphere, density and so on, without having to reproduce the shapes exactly.
-
-Make use of the URP features in Unity 6.7. For example, I recommend using Screen Space Reflection for reflections.
-
-Keep improving the quality in Persistent mode. At the 30-minute mark, stop taking on new work and finish up whatever you're working on at that point.
-
-</details>
+> **Cyberpunk Street Project**
+>
+> Please recreate the scene from the concept art in Docs/concept.jpg in Unity.
+>
+> Aim for the quality of a AAA game while also reproducing the non-photorealistic style of the image.
+>
+> Since this is concept art, the intent is to capture the look, atmosphere, density and so on, without having to reproduce the shapes exactly.
+>
+> Make use of the URP features in Unity 6.7. For example, I recommend using Screen Space Reflection for reflections.
+>
+> Keep improving the quality in Persistent mode. At the 30-minute mark, stop taking on new work and finish up whatever you're working on at that point.
 
 | Session detail | Recorded value |
 | --- | --- |

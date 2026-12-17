@@ -1,10 +1,12 @@
-# After Rain — 夜の果て
+# GPT-6.3 Astra による Unity シーン構築実験
 
 [English](README.md)
 
+[![Unity で描いた路地と猫の BAR 看板](Docs/Arcade.jpg)](Docs/Arcade.jpg)
+
 | コンセプトアート | Unity スクリーンショット |
 | :---: | :---: |
-| [![コンセプトアート](Docs/concept.jpg)](Docs/concept.jpg) | [![Unity スクリーンショット](Docs/AfterRain.jpg)](Docs/AfterRain.jpg) |
+| [<img src="Docs/concept.jpg" alt="コンセプトアート" width="600">](Docs/concept.jpg) | [<img src="Docs/AfterRain.jpg" alt="Unity スクリーンショット" width="600">](Docs/AfterRain.jpg) |
 
 サイバーパンクの街を描いた4枚の絵をもとに、Codex が1回の指示と約30分の作業で Unity 6.7 上に**ひとつの立体的な街**を作りました。路地から見上げた渡り廊下を、今度は上から見下ろしてみてください。電線や看板、屋根の位置関係を両方の視点からたどれます。
 
@@ -25,24 +27,19 @@ Unity **6000.7.0f1**（URP 17.7）で [AfterRain.unity](Assets/AfterRain.unity) 
 
 原画の形状を厳密に合わせることより、街の空気感や密度、絵のような表現を重視した依頼です。作業中にユーザーからの追加指示はありませんでした。
 
-<details>
-<summary>プロンプト原文</summary>
+### プロンプト原文
 
-```text
-# Cyberpunk Street プロジェクト
-
-Docs/concept.jpg にあるコンセプトアートのシーンを Unity 上に再現してください。
-
-いわゆる AAA ゲームのクオリティを目指しつつ、この画像にあるようなノンフォト風の表現も再現してください。
-
-なお、この画像はあくまでもコンセプトアートなので、この形状を厳密に再現するという意味ではなく、この見た目、雰囲気、密度感、等々を再現するのが意図となります。
-
-Unity 6.7 の URP 機能を活用してください。例えば反射表現については Screen Space Reflection を活用することが推奨されます。
-
-Persistent モードで品質を高め続け、30 分経過したところで一旦区切りをつけて、その時点で手をつけていた作業を終えたら完了としてください。
-```
-
-</details>
+> \# Cyberpunk Street プロジェクト
+>
+> Docs/concept.jpg にあるコンセプトアートのシーンを Unity 上に再現してください。
+>
+> いわゆる AAA ゲームのクオリティを目指しつつ、この画像にあるようなノンフォト風の表現も再現してください。
+>
+> なお、この画像はあくまでもコンセプトアートなので、この形状を厳密に再現するという意味ではなく、この見た目、雰囲気、密度感、等々を再現するのが意図となります。
+>
+> Unity 6.7 の URP 機能を活用してください。例えば反射表現については Screen Space Reflection を活用することが推奨されます。
+>
+> Persistent モードで品質を高め続け、30 分経過したところで一旦区切りをつけて、その時点で手をつけていた作業を終えたら完了としてください。
 
 | 項目 | 記録値 |
 | --- | --- |
