@@ -14,7 +14,7 @@ C# generates the entire streetscape inside Unity at import time. You can rebuild
 
 ## Explore the street
 
-Open [AfterRain.unity](Assets/AfterRain.unity) in Unity **6000.7.0f1** (URP 17.7), enter Play Mode and focus the Game view. Use the number row to switch shots. Set the aspect ratio to **3:2** to match the panels above, or try [16:9](Docs/GameView.png) for a wider view.
+Open [AfterRain.unity](Assets/AfterRain.unity) in Unity **6000.7.0f1** (URP 17.7), then enter Play Mode. The four shots cycle every five seconds, fading to black between views. Focus the Game view and press 1–4 on the number row to resume the cycle from a specific shot. Set the aspect ratio to **3:2** to match the panels above, or try [16:9](Docs/GameView.png) for a wider view.
 
 | Key | View | Panel |
 | --- | --- | --- |
